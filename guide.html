@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📘 학생용 설명서 - AI 분리수거 도우미</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+         background: #eef5ef; color: #1f2d24; line-height: 1.65; }
+  header { background: #2e7d32; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 4px 0 0; opacity: .9; }
+  .top-links { max-width: 860px; margin: 14px auto 0; padding: 0 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 10px; background: #2e7d32; color: #fff;
+         text-decoration: none; font-weight: bold; border: none; font: inherit; cursor: pointer; }
+  .btn.sub { background: #fff; color: #2e7d32; border: 2px solid #2e7d32; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px 20px 40px; }
+  section { background: #fff; border-radius: 14px; padding: 20px 24px; margin-top: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  h2 { margin: 0 0 10px; font-size: 21px; display: flex; align-items: center; gap: 8px; }
+  .num { background: #2e7d32; color: #fff; border-radius: 999px; min-width: 32px; height: 32px;
+         display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+  h3 { font-size: 17px; margin: 16px 0 6px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .key { display: inline-block; background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 6px;
+         padding: 0 6px; font-weight: bold; white-space: nowrap; }
+  code { background: #f1f3f1; padding: 1px 5px; border-radius: 4px; }
+  .tip, .warn { border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .tip { background: #e3f2fd; border-left: 5px solid #1976d2; }
+  .warn { background: #fff3e0; border-left: 5px solid #ef6c00; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+  th, td { border: 1px solid #c8d6ca; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #e8f5e9; }
+  .write td { height: 34px; }
+  .url { font-size: 18px; font-weight: bold; word-break: break-all; }
+  .q { margin: 10px 0 2px; font-weight: bold; }
+  .line { border-bottom: 1px solid #9aa; height: 30px; }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    header { background: #fff; color: #000; border-bottom: 3px solid #2e7d32; padding: 8px 0; }
+    .top-links { display: none; }
+    main { padding: 0; max-width: none; }
+    section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-top: 10px; padding: 12px 16px; }
+    .pagebreak { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>📘 AI 분리수거 도우미 · 학생용 설명서</h1>
+  <p>우리 모둠이 학습시킨 AI로 분리배출 안내 프로그램을 실행해 봐요!</p>
+</header>
+
+<div class="top-links">
+  <a class="btn" href="./">♻️ 프로그램 열기</a>
+  <a class="btn sub" href="https://teachablemachine.withgoogle.com/train/image" target="_blank">🧠 Teachable Machine 열기</a>
+  <button class="btn sub" onclick="print()">🖨️ 인쇄하기</button>
+</div>
+
+<main>
+  <section>
+    <h2>🙋 이 프로그램은요</h2>
+    <p>카메라에 물건을 비추면 <b>우리가 직접 학습시킨 AI</b>가 어떤 쓰레기인지 알아맞히고,
+       <b>어떻게 분리배출해야 하는지</b> 화면과 목소리로 알려 줘요.</p>
+    <p>프로그램 주소: <span class="url">https://jinhyuk-pro.github.io/recycle-ai/</span></p>
+    <h3>준비물</h3>
+    <ul>
+      <li>웹캠이 있는 컴퓨터 (크롬 또는 엣지 브라우저)</li>
+      <li>분리수거할 물건: 페트병, 캔, 종이, 유리병 등 <b>종류마다 3~5개</b></li>
+      <li>단색 배경 (흰 종이나 천)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span>Teachable Machine으로 AI 학습시키기</h2>
+    <ol>
+      <li>Teachable Machine에 들어가서 <span class="key">시작하기</span> → <span class="key">이미지 프로젝트</span> → <span class="key">표준 이미지 모델</span>을 고릅니다.</li>
+      <li>클래스(분류할 종류)를 만들고 이름을 바꿉니다.<br>
+          예) <code>플라스틱</code> <code>캔</code> <code>종이</code> <code>유리</code> <code>없음</code></li>
+      <li>클래스마다 <span class="key">웹캠</span> 버튼을 누르고 <span class="key">길게 눌러서 녹화하기</span>로 사진을 찍습니다.</li>
+      <li>사진을 다 모았으면 <span class="key">모델 학습시키기</span>를 누르고 끝날 때까지 기다립니다. <b>이때 탭을 닫으면 안 돼요!</b></li>
+      <li>오른쪽 <b>미리보기</b>에 물건을 비춰서 잘 맞히는지 확인합니다.</li>
+    </ol>
+
+    <div class="warn">⭐ <b><code>없음</code> 클래스를 꼭 만드세요!</b> 아무것도 안 비췄을 때(빈 배경, 손만 보일 때)를 찍어 두는 클래스예요.
+      이 클래스가 없으면 AI는 아무것도 없어도 억지로 “캔!”처럼 답해 버려요.</div>
+
+    <h3>📸 AI를 똑똑하게 만드는 사진 찍기 요령</h3>
+    <ul>
+      <li>클래스마다 <b>150~300장</b>, 클래스끼리 사진 수를 <b>비슷하게</b> 맞춰요.</li>
+      <li>한 물건만 찍지 말고 <b>여러 물건</b>을 섞어서 찍어요.</li>
+      <li>앞·옆·뒤, 기울이기, 가까이·멀리 등 <b>다양한 모습</b>을 찍어요. 구겨진 캔, 찌그러진 페트병도 좋아요.</li>
+      <li>모든 클래스를 <b>같은 배경과 같은 조명</b>에서 찍어요. 그래야 AI가 배경이 아니라 물건을 보고 구분해요.</li>
+    </ul>
+
+    <h3>🏷️ 클래스 이름 짓는 요령</h3>
+    <p>클래스 이름에 아래 낱말이 들어가 있으면 프로그램이 <b>분리배출 안내를 자동으로 붙여 줘요.</b></p>
+    <table>
+      <tr><th>이런 낱말이 들어가면</th><th>안내되는 종류</th></tr>
+      <tr><td><code>페트</code></td><td>🧴 투명 페트병</td></tr>
+      <tr><td><code>플라스틱</code></td><td>🥤 플라스틱류</td></tr>
+      <tr><td><code>캔</code> <code>고철</code> <code>금속</code></td><td>🥫 캔류</td></tr>
+      <tr><td><code>종이팩</code> <code>우유팩</code></td><td>🧃 종이팩</td></tr>
+      <tr><td><code>종이</code> <code>박스</code> <code>상자</code></td><td>📦 종이류</td></tr>
+      <tr><td><code>유리</code> <code>병</code></td><td>🍾 유리병</td></tr>
+      <tr><td><code>비닐</code></td><td>🛍️ 비닐류</td></tr>
+      <tr><td><code>스티로폼</code></td><td>🧊 스티로폼</td></tr>
+      <tr><td><code>일반</code> <code>쓰레기</code></td><td>🗑️ 일반쓰레기</td></tr>
+      <tr><td><code>없음</code> <code>배경</code></td><td>👀 “물건을 보여 주세요”</td></tr>
+    </table>
+    <p>다른 이름을 지어도 괜찮아요. 안내 문구는 프로그램에서 직접 적을 수 있어요. (<b>5단계</b> 참고)</p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>AI 모델 내보내기 (내 컴퓨터에 저장)</h2>
+    <ol>
+      <li>Teachable Machine 오른쪽 미리보기 위의 <span class="key">모델 내보내기</span>를 누릅니다.</li>
+      <li><span class="key">Tensorflow.js</span> 탭을 고릅니다.</li>
+      <li><span class="key">다운로드</span>를 고르고 <span class="key">내 모델 다운로드</span>를 누릅니다.</li>
+      <li>잠시 기다리면 <code>tm-my-image-model.zip</code> 파일이 <b>다운로드</b> 폴더에 저장돼요.</li>
+    </ol>
+    <div class="tip">💡 <b>압축을 풀지 않아도 돼요!</b> zip 파일을 그대로 프로그램에 올리면 됩니다.<br>
+      다른 모둠 파일과 헷갈리지 않게 <code>3모둠_분리수거.zip</code>처럼 이름을 바꿔 두면 좋아요.</div>
+    <div class="tip">💾 <b>프로젝트도 저장해 두세요.</b> Teachable Machine 왼쪽 위 메뉴 → <span class="key">파일에 프로젝트 다운로드</span>를 해 두면,
+      다음 시간에 사진을 더 찍어서 다시 학습시킬 수 있어요.</div>
+  </section>
+
+  <section class="pagebreak">
+    <h2><span class="num">3</span>프로그램에 모델 올리기</h2>
+    <ol>
+      <li>프로그램 주소 <b>jinhyuk-pro.github.io/recycle-ai</b> 로 들어갑니다.</li>
+      <li><b>① 우리 모둠 모델 올리기</b> 칸을 누르고 zip 파일을 고릅니다. zip 파일을 칸 위로 <b>끌어다 놓아도</b> 돼요.</li>
+      <li>✅ <b>“모델을 불러왔어요! 클래스 ○개 …”</b>가 나오면 성공이에요.</li>
+    </ol>
+    <div class="tip">💡 압축을 풀었다면 <code>model.json</code>, <code>metadata.json</code>, <code>weights.bin</code> <b>3개를 한꺼번에</b> 골라서 올려도 돼요.
+      (Ctrl 키를 누른 채로 하나씩 클릭)</div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>카메라에 물건 비추기</h2>
+    <ol>
+      <li><span class="key">📷 카메라 켜기</span>를 누릅니다.</li>
+      <li>브라우저가 카메라를 써도 되는지 물으면 <span class="key">허용</span>을 누릅니다.</li>
+      <li>물건을 카메라 앞에 <b>1~2초 동안 가만히</b> 보여 줍니다.</li>
+    </ol>
+    <h3>화면 보는 법</h3>
+    <table>
+      <tr><th>화면</th><th>뜻</th></tr>
+      <tr><td>🟩 큰 결과 카드</td><td>AI가 판단한 종류와 분리배출 방법이에요. 종류마다 색이 달라요.</td></tr>
+      <tr><td>📊 확률 막대</td><td>AI가 클래스마다 몇 %나 그렇다고 생각하는지 실시간으로 보여 줘요.</td></tr>
+      <tr><td>🤔 잘 모르겠어요</td><td>가장 높은 확률도 <b>판단 기준</b>보다 낮을 때 나와요. 물건을 더 가까이, 또렷하게 보여 주세요.</td></tr>
+      <tr><td>🎚️ 판단 기준</td><td>AI가 몇 % 이상 확신해야 답할지 정해요. 높이면 신중해지고, 낮추면 자주 답해요.</td></tr>
+      <tr><td>🔊 음성 안내</td><td>결과가 바뀌면 분리배출 방법을 읽어 줘요.</td></tr>
+      <tr><td>🪞 좌우 반전</td><td>거울처럼 보이게 해요. 학습할 때와 같은 방향으로 맞추면 더 잘 맞혀요.</td></tr>
+      <tr><td>🎥 카메라 선택</td><td>웹캠이 여러 개일 때 쓸 카메라를 골라요.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>분리배출 안내 문구 고치기</h2>
+    <ul>
+      <li>화면 아래 <b>③ 분리배출 안내 문구</b> 칸에서 클래스마다 안내 문구를 직접 고칠 수 있어요.</li>
+      <li>고친 내용은 <b>바로 적용</b>되고, 이 컴퓨터에 저장돼요.</li>
+      <li>처음 문구로 돌아가려면 <span class="key">기본 안내로 되돌리기</span>를 누르세요.</li>
+    </ul>
+    <div class="tip">✏️ 도전! 우리 동네 분리배출 규칙을 조사해서 더 정확한 안내 문구로 바꿔 보세요.</div>
+  </section>
+
+  <section>
+    <h2>🛠️ 이럴 땐 이렇게!</h2>
+    <table>
+      <tr><th style="width:38%">문제</th><th>해결 방법</th></tr>
+      <tr><td>❌ “빠진 파일이 있어요”</td><td>zip 파일을 그대로 올리거나, 파일 3개를 <b>한꺼번에</b> 골라 주세요.</td></tr>
+      <tr><td>❌ “모델을 불러오지 못했어요”</td><td>Teachable Machine의 <b>이미지 프로젝트</b>에서 <b>Tensorflow.js</b> 형식으로 내보냈는지 확인해요.</td></tr>
+      <tr><td>📷 카메라가 안 켜져요</td><td>주소창 왼쪽 아이콘을 눌러 카메라를 <b>허용</b>으로 바꾸고 새로고침해요. Zoom 같은 다른 프로그램이 카메라를 쓰고 있으면 꺼 주세요.</td></tr>
+      <tr><td>🤔 계속 “잘 모르겠어요”만 나와요</td><td>판단 기준을 조금 낮춰 보세요. 그래도 안 되면 사진을 더 찍어서 다시 학습시켜요.</td></tr>
+      <tr><td>🙃 엉뚱한 답을 해요</td><td>배경과 조명이 학습할 때와 같은지 확인해요. 헷갈리는 물건의 사진을 더 찍어 다시 학습시켜요.</td></tr>
+      <tr><td>👀 아무것도 없는데 답을 해요</td><td><code>없음</code> 클래스를 만들고 다시 학습시켜요.</td></tr>
+      <tr><td>🔇 소리가 안 나요</td><td>🔊 음성 안내가 체크되어 있는지, 컴퓨터 소리가 켜져 있는지 확인해요.</td></tr>
+    </table>
+    <div class="tip">🔒 우리가 올린 모델 파일은 인터넷으로 보내지지 않고 <b>내 컴퓨터 안에서만</b> 실행돼요.</div>
+  </section>
+
+  <section class="pagebreak">
+    <h2>📝 활동 기록지</h2>
+    <p>모둠 이름: <span style="display:inline-block;width:160px;border-bottom:1px solid #555"></span>
+       &nbsp; 모둠원: <span style="display:inline-block;width:280px;border-bottom:1px solid #555"></span></p>
+
+    <h3>① 우리 모둠의 클래스</h3>
+    <table class="write">
+      <tr><th style="width:30%">클래스 이름</th><th style="width:20%">사진 수</th><th>찍은 물건</th></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </table>
+
+    <h3>② AI 시험하기 (학습에 쓰지 않은 새 물건으로!)</h3>
+    <table class="write">
+      <tr><th style="width:8%">번호</th><th style="width:30%">비춘 물건</th><th style="width:22%">AI의 답</th><th style="width:12%">확률</th><th style="width:10%">O / X</th></tr>
+      <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>7</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>8</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>9</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>10</td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <p>맞힌 개수: <b>&nbsp;&nbsp;&nbsp;&nbsp; / 10</b> &nbsp;→&nbsp; 정확도: <b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; %</b></p>
+
+    <h3>③ 생각해 보기</h3>
+    <p class="q">1. AI가 가장 많이 헷갈린 물건은 무엇이고, 왜 그랬을까요?</p>
+    <div class="line"></div><div class="line"></div>
+    <p class="q">2. AI를 더 정확하게 만들려면 무엇을 바꾸면 좋을까요?</p>
+    <div class="line"></div><div class="line"></div>
+    <p class="q">3. AI가 분리배출을 틀리게 안내하면 어떤 일이 생길까요? 최종 책임은 누구에게 있을까요?</p>
+    <div class="line"></div><div class="line"></div>
+  </section>
+</main>
+</body>
+</html>
