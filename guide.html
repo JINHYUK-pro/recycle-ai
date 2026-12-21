@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>📘 학생용 설명서 - AI 분리수거 도우미</title>
+<title>📘 학생용 설명서 - AI 분리수거 도우미 | 대전탄방중학교</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
@@ -49,6 +49,7 @@
 </head>
 <body>
 <header>
+  <div style="font-size:15px;font-weight:bold;opacity:.9">🏫 대전탄방중학교</div>
   <h1>📘 AI 분리수거 도우미 · 학생용 설명서</h1>
   <p>우리 모둠이 학습시킨 AI로 분리배출 안내 프로그램을 실행해 봐요!</p>
 </header>
@@ -131,9 +132,20 @@
     <h2><span class="num">3</span>프로그램에 모델 올리기</h2>
     <ol>
       <li>프로그램 주소 <b>jinhyuk-pro.github.io/recycle-ai</b> 로 들어갑니다.</li>
-      <li><b>① 우리 모둠 모델 올리기</b> 칸을 누르고 zip 파일을 고릅니다. zip 파일을 칸 위로 <b>끌어다 놓아도</b> 돼요.</li>
-      <li>✅ <b>“모델을 불러왔어요! 클래스 ○개 …”</b>가 나오면 성공이에요.</li>
+      <li><b>① 우리 모둠 고르기</b>에서 <span class="key">1모둠</span> ~ <span class="key">8모둠</span> 중 <b>우리 모둠 버튼</b>을 누릅니다.</li>
+      <li><b>② ○모둠 모델 올리기</b> 칸을 누르고 zip 파일을 고릅니다. zip 파일을 칸 위로 <b>끌어다 놓아도</b> 돼요.</li>
+      <li>✅ <b>“○모둠 모델을 불러오고 저장했어요!”</b>가 나오고, 모둠 버튼에 <b>✅ 모델 있음</b>이 보이면 성공이에요.</li>
     </ol>
+    <div class="warn">⚠️ <b>모둠 번호를 꼭 확인하고 올리세요!</b> 다른 모둠 칸에 올리면 그 모둠의 모델이 바뀌어 버려요.</div>
+    <h3>💾 모둠 모델 저장</h3>
+    <ul>
+      <li>올린 모델은 <b>이 컴퓨터의 브라우저에 모둠별로 저장</b>돼요. 새로고침하거나 다음 시간에 와도 모둠 버튼만 누르면 다시 불러와져요.</li>
+      <li>다른 컴퓨터에서는 zip 파일을 다시 올려야 해요.</li>
+      <li>모델을 다시 학습시켰다면 같은 모둠 칸에 새 zip을 올리면 <b>새 모델로 바뀌어요.</b></li>
+      <li>필요 없으면 <span class="key">🗑️ 이 모둠 모델 지우기</span>로 지울 수 있어요.</li>
+      <li>우리 모둠 바로가기 주소: <code>jinhyuk-pro.github.io/recycle-ai/?group=3</code> (끝의 숫자가 모둠 번호)</li>
+    </ul>
+    <div class="tip">🔁 다른 모둠 버튼을 누르면 <b>그 모둠의 AI로 바로 바뀌어요.</b> 같은 물건을 여러 모둠 AI에게 보여 주고 결과를 비교해 보세요!</div>
     <div class="tip">💡 압축을 풀었다면 <code>model.json</code>, <code>metadata.json</code>, <code>weights.bin</code> <b>3개를 한꺼번에</b> 골라서 올려도 돼요.
       (Ctrl 키를 누른 채로 하나씩 클릭)</div>
   </section>
@@ -161,8 +173,8 @@
   <section>
     <h2><span class="num">5</span>분리배출 안내 문구 고치기</h2>
     <ul>
-      <li>화면 아래 <b>③ 분리배출 안내 문구</b> 칸에서 클래스마다 안내 문구를 직접 고칠 수 있어요.</li>
-      <li>고친 내용은 <b>바로 적용</b>되고, 이 컴퓨터에 저장돼요.</li>
+      <li>화면 아래 <b>④ ○모둠 분리배출 안내 문구</b> 칸에서 클래스마다 안내 문구를 직접 고칠 수 있어요.</li>
+      <li>고친 내용은 <b>바로 적용</b>되고, 이 컴퓨터에 <b>모둠별로</b> 저장돼요.</li>
       <li>처음 문구로 돌아가려면 <span class="key">기본 안내로 되돌리기</span>를 누르세요.</li>
     </ul>
     <div class="tip">✏️ 도전! 우리 동네 분리배출 규칙을 조사해서 더 정확한 안내 문구로 바꿔 보세요.</div>
@@ -185,7 +197,9 @@
 
   <section class="pagebreak">
     <h2>📝 활동 기록지</h2>
-    <p>모둠 이름: <span style="display:inline-block;width:160px;border-bottom:1px solid #555"></span>
+    <p>대전탄방중학교 &nbsp; <span style="display:inline-block;width:40px;border-bottom:1px solid #555"></span>학년
+       <span style="display:inline-block;width:40px;border-bottom:1px solid #555"></span>반 &nbsp;
+       <span style="display:inline-block;width:40px;border-bottom:1px solid #555"></span>모둠 (1~8)
        &nbsp; 모둠원: <span style="display:inline-block;width:280px;border-bottom:1px solid #555"></span></p>
 
     <h3>① 우리 모둠의 클래스</h3>
